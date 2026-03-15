@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{  url_for('static', path='styles.css')  }}">
+    <title>Document</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="{{ url_for('index')}}">Animals</a>
+        <div class="navbar-nav">
+            <a class="nav-item mav-linl" href="{{ url_for('add_animal') }}">Add Animal</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="text-center">Animal List</h1>
+        <div class="row">
+            {% for animal in animals %}
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title"><a href="{{  url_for('animal_detail', id=animal.id)  }}">{{ animal.name }}</a></h5>
+                        <p class="card-text"><strong>Habitat</strong> {{ animal.habitat }}</p>
+                        <p class="card-text"><strong>Diet</strong> {{ animal.diet }}</p>
+                        <form action="{{ url_for('delete_animal', id=animal.id) }}" method="post">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

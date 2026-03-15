@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{  url_for('static', path='styles.css')  }}">
+    <title>Detail</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="{{ url_for('index')}}">Animals</a>
+        <div class="navbar-nav">
+            <a class="nav-item mav-linl" href="{{ url_for('add_animal') }}">Add Animal</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="text-center">{{ animal.name }}</h1>
+
+        <div class="card">
+            <div class="card-body"></div>
+            <h5>{{ animal.name }}</h5>
+            <p><strong>Habitat:</strong>{{ animal.habitat }}</p>
+            <p><strong>Diet:</strong>{{ animal.deit }}</p>
+            <p><strong>Description:</strong>{{ animal.description }}</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Back to animal list</a>
+
+        </div>
+    </div>
+</body>
+</html>
