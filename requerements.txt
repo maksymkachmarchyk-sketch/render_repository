@@ -4,3 +4,5 @@ SQLAlchemy
 Jinja2 
 pydantic 
 python-multipart
+python-dotenv
+psycopg2-binary

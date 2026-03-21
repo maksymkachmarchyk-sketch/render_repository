@@ -1,3 +1,5 @@
+import os
+from dotenv import load_dotenv
 from fastapi import FastAPI, Form, status, Request
 from fastapi.responses import RedirectResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
@@ -9,7 +11,9 @@ from sqlalchemy.orm import (DeclarativeBase,
                             Mapped, 
                             mapped_column)
 
-DATABASE_URL = "sqlite:///animals.db"
+load_dotenv()
+DATABASE_URL = os.environ.get('DATABASE_URL')
+
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine)
 
